@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forecast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+    <h1>Forecast for {{ city }}</h1>
+
+    {% for item in data.list[:10] %}
+        <div class="card">
+            <p>{{ item.dt_txt }}</p>
+            <p>{{ item.main.temp }} °C</p>
+            <p>{{ item.weather[0].description }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

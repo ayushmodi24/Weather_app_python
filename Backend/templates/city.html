@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>City Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+    <h1>{{ weather.name }}</h1>
+
+    <p>🌡 Temp: {{ weather.main.temp }} °C</p>
+    <p>💧 Humidity: {{ weather.main.humidity }}%</p>
+    <p>🌥 {{ weather.weather[0].description }}</p>
+
+    <a href="/forecast/{{ weather.name }}">View Forecast</a>
+</div>
+
+</body>
+</html>
